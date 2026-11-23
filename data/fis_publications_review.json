@@ -2,7 +2,7 @@
   "source": "Yonsei Faculty Information System (FIS)",
   "note": "English/non-Hangul journal titles that are not in either override list. If a journal is a Korean domestic journal, add it to domestic_journal_overrides in config/fis_publications.yml.",
   "minYear": 2010,
-  "itemCount": 230,
+  "itemCount": 232,
   "errors": [
     {
       "faculty": "강태우",
@@ -19,6 +19,28 @@
       "journal": "Journal of Digital Media & Policy",
       "publicationUrl": "",
       "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=L4JKAvyk1a8oWn2jJMAYJA%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "김자림",
+      "issueDate": "2026-11",
+      "year": 2026,
+      "title": "Co-Creating Disaster Alert Messages with Communities for Climate Adaptation and Public Health",
+      "journal": "Journal of Health Communication",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=v9q1UyiCmw3mFYckQVEM6Q%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "박남기",
+      "issueDate": "2026-10",
+      "year": 2026,
+      "title": "Bringing People into the Story: How Virtual Reality Journalism Affects the Feeling of Presence",
+      "journal": "DIGITAL JOURNALISM",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=BIOifzc4t%2BJ8ju3BHF4RMA%3D%3D",
       "classification": "review",
       "classificationReason": "english_or_nonhangul_unclassified"
     },
@@ -2542,5 +2564,5 @@
       "classificationReason": "english_or_nonhangul_unclassified"
     }
   ],
-  "generatedAt": "2026-11-16T02:10:54.311138+00:00"
+  "generatedAt": "2026-11-23T02:47:11.865157+00:00"
 }

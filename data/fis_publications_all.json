@@ -2,7 +2,7 @@
   "source": "Yonsei Faculty Information System (FIS)",
   "note": "Complete FIS article feed used as the publication source of truth for research-area pages. Pure may enrich exact-title matches with DOI URLs downstream, but does not add publications.",
   "minYear": 2010,
-  "itemCount": 532,
+  "itemCount": 535,
   "facultyCount": 15,
   "faculty": [
     {
@@ -32,10 +32,10 @@
     {
       "name": "김자림",
       "status": "ok",
-      "allCount": 47,
+      "allCount": 48,
       "domesticCount": 12,
       "internationalCount": 3,
-      "reviewCount": 32
+      "reviewCount": 33
     },
     {
       "name": "김주환",
@@ -48,10 +48,10 @@
     {
       "name": "박남기",
       "status": "ok",
-      "allCount": 72,
+      "allCount": 73,
       "domesticCount": 31,
       "internationalCount": 4,
-      "reviewCount": 37
+      "reviewCount": 38
     },
     {
       "name": "백영민",
@@ -72,8 +72,8 @@
     {
       "name": "상윤모",
       "status": "ok",
-      "allCount": 5,
-      "domesticCount": 3,
+      "allCount": 6,
+      "domesticCount": 4,
       "internationalCount": 0,
       "reviewCount": 2
     },
@@ -150,6 +150,39 @@
       "journal": "Journal of Digital Media & Policy",
       "publicationUrl": "",
       "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=L4JKAvyk1a8oWn2jJMAYJA%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "김자림",
+      "issueDate": "2026-11",
+      "year": 2026,
+      "title": "Co-Creating Disaster Alert Messages with Communities for Climate Adaptation and Public Health",
+      "journal": "Journal of Health Communication",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=v9q1UyiCmw3mFYckQVEM6Q%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "상윤모",
+      "issueDate": "2026-10",
+      "year": 2026,
+      "title": "리더의 독단적·사교적 의사소통 성향과 MZ세대 직장인의 번아웃: 심리적 안전감과 정서적 몰입의 순차매개효과",
+      "journal": "한국언론학보",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=L4JKAvyk1a8oWn2jJMAYJA%3D%3D",
+      "classification": "domestic",
+      "classificationReason": "hangul_article_title"
+    },
+    {
+      "faculty": "박남기",
+      "issueDate": "2026-10",
+      "year": 2026,
+      "title": "Bringing People into the Story: How Virtual Reality Journalism Affects the Feeling of Presence",
+      "journal": "DIGITAL JOURNALISM",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=BIOifzc4t%2BJ8ju3BHF4RMA%3D%3D",
       "classification": "review",
       "classificationReason": "english_or_nonhangul_unclassified"
     },
@@ -5995,5 +6028,5 @@
       "classificationReason": "english_or_nonhangul_unclassified"
     }
   ],
-  "generatedAt": "2026-11-16T02:10:54.292261+00:00"
+  "generatedAt": "2026-11-23T02:47:11.850821+00:00"
 }
