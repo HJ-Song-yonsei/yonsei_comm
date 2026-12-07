@@ -55,10 +55,10 @@
     {
       "name": "백영민",
       "status": "ok",
-      "allCount": 97,
+      "allCount": 98,
       "domesticCount": 57,
       "internationalCount": 4,
-      "reviewCount": 36
+      "reviewCount": 37
     },
     {
       "name": "백지현",
@@ -3219,5 +3219,5 @@
       "classificationReason": "hangul_article_title"
     }
   ],
-  "generatedAt": "2026-11-23T02:47:11.859894+00:00"
+  "generatedAt": "2026-12-07T03:31:08.131515+00:00"
 }
