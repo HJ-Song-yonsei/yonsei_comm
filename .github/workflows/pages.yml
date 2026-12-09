@@ -90,6 +90,11 @@ jobs:
       - name: Refine English homepage and navigation
         run: python scripts/refine_english_site.py
 
+      - name: Test and restrict public deployment files
+        run: |
+          python -m unittest discover -s tests -p test_public_site.py
+          python scripts/prune_public_site.py
+
       - name: Verify production bilingual build
         run: python scripts/verify_i18n_build.py
 
