@@ -2,7 +2,7 @@
   "source": "Yonsei Faculty Information System (FIS)",
   "note": "English/non-Hangul journal titles that are not in either override list. If a journal is a Korean domestic journal, add it to domestic_journal_overrides in config/fis_publications.yml.",
   "minYear": 2010,
-  "itemCount": 230,
+  "itemCount": 233,
   "errors": [
     {
       "faculty": "강태우",
@@ -11,6 +11,61 @@
     }
   ],
   "items": [
+    {
+      "faculty": "백영민",
+      "issueDate": "2026-12",
+      "year": 2026,
+      "title": "Visual Framing of a Presidential Misstep: Newspaper Ideology and Photograph Selection in South Korea",
+      "journal": "Korean Social Science Journal",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=pQXSuj%2FBDWN176s3YgiWbA%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "백영민",
+      "issueDate": "2026-12",
+      "year": 2026,
+      "title": "Generative AI Use and Two-Wave Change in Well-Being and Ill-Being: A Pre- and Post-generative AI Era Panel Study",
+      "journal": "Cyberpsychology, Behavior, and Social Networking",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=pQXSuj%2FBDWN176s3YgiWbA%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "김자림",
+      "issueDate": "2026-12",
+      "year": 2026,
+      "title": "Co-Creating Disaster Alert Messages with Communities for Climate Adaptation and Public Health",
+      "journal": "Journal of Health Communication",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=v9q1UyiCmw3mFYckQVEM6Q%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "상윤모",
+      "issueDate": "2026-11",
+      "year": 2026,
+      "title": "Theorizing platform governance as a communicative process",
+      "journal": "Journal of Digital Media and Policy",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=L4JKAvyk1a8oWn2jJMAYJA%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "박남기",
+      "issueDate": "2026-10",
+      "year": 2026,
+      "title": "Bringing People into the Story: How Virtual Reality Journalism Affects the Feeling of Presence",
+      "journal": "DIGITAL JOURNALISM",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=BIOifzc4t%2BJ8ju3BHF4RMA%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
     {
       "faculty": "백지현",
       "issueDate": "2026-09",
@@ -134,7 +189,7 @@
     },
     {
       "faculty": "백지현",
-      "issueDate": "2026-02",
+      "issueDate": "2026-01",
       "year": 2026,
       "title": "Why People Turn to ChatGPT for Health Information: Extending UTAUT with Healthcare Dissatisfaction and Perceived Credibility",
       "journal": "Health Communication",
@@ -2366,17 +2421,6 @@
       "classificationReason": "english_or_nonhangul_unclassified"
     },
     {
-      "faculty": "백영민",
-      "issueDate": "2011-03",
-      "year": 2011,
-      "title": "White Concern About Black Favoritism in a Biracial Presidential Election",
-      "journal": "AMERICAN POLITICS RESEARCH",
-      "publicationUrl": "",
-      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=pQXSuj%2FBDWN176s3YgiWbA%3D%3D",
-      "classification": "review",
-      "classificationReason": "english_or_nonhangul_unclassified"
-    },
-    {
       "faculty": "박남기",
       "issueDate": "2011-01",
       "year": 2011,
@@ -2406,17 +2450,6 @@
       "journal": "JOURNAL OF HEALTH COMMUNICATION",
       "publicationUrl": "",
       "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=XMolGH9YfzVmZPD3QwxCBQ%3D%3D",
-      "classification": "review",
-      "classificationReason": "english_or_nonhangul_unclassified"
-    },
-    {
-      "faculty": "백영민",
-      "issueDate": "2010-12",
-      "year": 2010,
-      "title": "To Buy or Not to Buy: Who are Political Consumers? What do they Think and How Do they Participate?",
-      "journal": "Political Studies",
-      "publicationUrl": "",
-      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=pQXSuj%2FBDWN176s3YgiWbA%3D%3D",
       "classification": "review",
       "classificationReason": "english_or_nonhangul_unclassified"
     },
@@ -2542,5 +2575,5 @@
       "classificationReason": "english_or_nonhangul_unclassified"
     }
   ],
-  "generatedAt": "2026-10-19T00:13:47.729487+00:00"
+  "generatedAt": "2026-12-07T03:31:08.138828+00:00"
 }

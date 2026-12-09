@@ -2,7 +2,7 @@
   "source": "Yonsei Faculty Information System (FIS)",
   "note": "Complete FIS article feed used as the publication source of truth for research-area pages. Pure may enrich exact-title matches with DOI URLs downstream, but does not add publications.",
   "minYear": 2010,
-  "itemCount": 532,
+  "itemCount": 536,
   "facultyCount": 15,
   "faculty": [
     {
@@ -32,10 +32,10 @@
     {
       "name": "김자림",
       "status": "ok",
-      "allCount": 47,
+      "allCount": 48,
       "domesticCount": 12,
       "internationalCount": 3,
-      "reviewCount": 32
+      "reviewCount": 33
     },
     {
       "name": "김주환",
@@ -48,10 +48,10 @@
     {
       "name": "박남기",
       "status": "ok",
-      "allCount": 72,
+      "allCount": 73,
       "domesticCount": 31,
       "internationalCount": 4,
-      "reviewCount": 37
+      "reviewCount": 38
     },
     {
       "name": "백영민",
@@ -72,10 +72,10 @@
     {
       "name": "상윤모",
       "status": "ok",
-      "allCount": 4,
-      "domesticCount": 3,
+      "allCount": 6,
+      "domesticCount": 4,
       "internationalCount": 0,
-      "reviewCount": 1
+      "reviewCount": 2
     },
     {
       "name": "성윤희",
@@ -142,6 +142,72 @@
     }
   ],
   "items": [
+    {
+      "faculty": "백영민",
+      "issueDate": "2026-12",
+      "year": 2026,
+      "title": "Visual Framing of a Presidential Misstep: Newspaper Ideology and Photograph Selection in South Korea",
+      "journal": "Korean Social Science Journal",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=pQXSuj%2FBDWN176s3YgiWbA%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "백영민",
+      "issueDate": "2026-12",
+      "year": 2026,
+      "title": "Generative AI Use and Two-Wave Change in Well-Being and Ill-Being: A Pre- and Post-generative AI Era Panel Study",
+      "journal": "Cyberpsychology, Behavior, and Social Networking",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=pQXSuj%2FBDWN176s3YgiWbA%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "김자림",
+      "issueDate": "2026-12",
+      "year": 2026,
+      "title": "Co-Creating Disaster Alert Messages with Communities for Climate Adaptation and Public Health",
+      "journal": "Journal of Health Communication",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=v9q1UyiCmw3mFYckQVEM6Q%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "상윤모",
+      "issueDate": "2026-11",
+      "year": 2026,
+      "title": "Theorizing platform governance as a communicative process",
+      "journal": "Journal of Digital Media and Policy",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=L4JKAvyk1a8oWn2jJMAYJA%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "상윤모",
+      "issueDate": "2026-10",
+      "year": 2026,
+      "title": "리더의 독단적·사교적 의사소통 성향과 MZ세대 직장인의 번아웃: 심리적 안전감과 정서적 몰입의 순차매개효과",
+      "journal": "한국언론학보",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=L4JKAvyk1a8oWn2jJMAYJA%3D%3D",
+      "classification": "domestic",
+      "classificationReason": "hangul_article_title"
+    },
+    {
+      "faculty": "박남기",
+      "issueDate": "2026-10",
+      "year": 2026,
+      "title": "Bringing People into the Story: How Virtual Reality Journalism Affects the Feeling of Presence",
+      "journal": "DIGITAL JOURNALISM",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=BIOifzc4t%2BJ8ju3BHF4RMA%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
     {
       "faculty": "백지현",
       "issueDate": "2026-09",
@@ -408,7 +474,7 @@
     },
     {
       "faculty": "백지현",
-      "issueDate": "2026-02",
+      "issueDate": "2026-01",
       "year": 2026,
       "title": "Why People Turn to ChatGPT for Health Information: Extending UTAUT with Healthcare Dissatisfaction and Perceived Credibility",
       "journal": "Health Communication",
@@ -5676,17 +5742,6 @@
       "classificationReason": "hangul_article_title"
     },
     {
-      "faculty": "백영민",
-      "issueDate": "2011-03",
-      "year": 2011,
-      "title": "White Concern About Black Favoritism in a Biracial Presidential Election",
-      "journal": "AMERICAN POLITICS RESEARCH",
-      "publicationUrl": "",
-      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=pQXSuj%2FBDWN176s3YgiWbA%3D%3D",
-      "classification": "review",
-      "classificationReason": "english_or_nonhangul_unclassified"
-    },
-    {
       "faculty": "박남기",
       "issueDate": "2011-01",
       "year": 2011,
@@ -5716,17 +5771,6 @@
       "journal": "JOURNAL OF HEALTH COMMUNICATION",
       "publicationUrl": "",
       "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=XMolGH9YfzVmZPD3QwxCBQ%3D%3D",
-      "classification": "review",
-      "classificationReason": "english_or_nonhangul_unclassified"
-    },
-    {
-      "faculty": "백영민",
-      "issueDate": "2010-12",
-      "year": 2010,
-      "title": "To Buy or Not to Buy: Who are Political Consumers? What do they Think and How Do they Participate?",
-      "journal": "Political Studies",
-      "publicationUrl": "",
-      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=pQXSuj%2FBDWN176s3YgiWbA%3D%3D",
       "classification": "review",
       "classificationReason": "english_or_nonhangul_unclassified"
     },
@@ -5995,5 +6039,5 @@
       "classificationReason": "english_or_nonhangul_unclassified"
     }
   ],
-  "generatedAt": "2026-10-19T00:13:47.717256+00:00"
+  "generatedAt": "2026-12-07T03:31:08.122364+00:00"
 }

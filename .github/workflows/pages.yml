@@ -20,6 +20,7 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
         with:
           persist-credentials: false
 
@@ -30,6 +31,32 @@ jobs:
 
       - name: Install i18n build dependencies
         run: python -m pip install --disable-pip-version-check -r requirements-i18n.txt
+
+      - name: Verify pinned CMS distribution
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          html = Path("admin/index.html").read_text(encoding="utf-8")
+          config = Path("admin/config.yml").read_text(encoding="utf-8")
+          script = re.search(r'https://unpkg\.com/@sveltia/cms@(\d+\.\d+\.\d+)/dist/sveltia-cms\.js', html)
+          schema = re.search(r'https://unpkg\.com/@sveltia/cms@(\d+\.\d+\.\d+)/schema/sveltia-cms\.json', config)
+          if not script or not schema or script.group(1) != schema.group(1):
+              raise SystemExit("CMS script and schema must use the same exact release")
+          for url, is_schema in ((script.group(0), False), (schema.group(0), True)):
+              with urlopen(Request(url, headers={"User-Agent": "yonsei-comm-ci"}), timeout=60) as response:
+                  payload = response.read()
+              if is_schema:
+                  if not isinstance(json.loads(payload), dict):
+                      raise SystemExit("Invalid CMS schema")
+              elif len(payload) < 10000 or payload.lstrip().lower().startswith((b"<!doctype", b"<html")):
+                  raise SystemExit("Invalid CMS script response")
+          print("Pinned CMS release available:", script.group(1))
+          PY
 
       - name: Validate DeepL secret
         env:
@@ -57,7 +84,6 @@ jobs:
             --exclude '.i18n-cache' \
             --exclude '.i18n-source' \
             --exclude 'build' \
-            --exclude '.*' \
             ./ build/
           touch build/.nojekyll
 
@@ -91,23 +117,20 @@ jobs:
       - name: Refine English homepage and navigation
         run: python scripts/refine_english_site.py
 
+      - name: Test and restrict public deployment files
+        run: |
+          python -m unittest discover -s tests -p test_public_site.py
+          python scripts/prune_public_site.py
+
       - name: Verify production bilingual build
         run: python scripts/verify_i18n_build.py
-
-      - name: Check Pages artifact dotfiles
-        run: |
-          test -f build/.nojekyll
-          if find build -name '.*' ! -name '.nojekyll' -print -quit | grep -q .; then
-            echo "::error::Unexpected hidden file in Pages artifact"
-            exit 1
-          fi
 
       - name: Upload artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: build
-          include-hidden-files: 'true'  # Preserve .nojekyll; other dotfiles are excluded/checked
+          include-hidden-files: 'true'  # PR #9 allowlist permits only root .nojekyll
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

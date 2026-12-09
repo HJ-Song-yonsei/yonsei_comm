@@ -52,6 +52,8 @@ python3 scripts/build_additional_english_pages.py \
   --cache .i18n-cache/en.json
 python3 scripts/postprocess_english_site.py
 python3 scripts/refine_english_site.py
+python3 -m unittest discover -s tests -p test_public_site.py
+python3 scripts/prune_public_site.py
 python3 scripts/verify_i18n_build.py
 
 echo
