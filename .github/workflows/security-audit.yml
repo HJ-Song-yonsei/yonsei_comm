@@ -1,0 +1,105 @@
+name: Dependency security audit
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '30 0 * * 1' # Monday 09:30 Asia/Seoul
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install audit tooling
+        run: python -m pip install -r requirements-audit.txt
+      - name: Audit each Python environment including transitive packages
+        shell: bash
+        run: |
+          mkdir -p audit-reports
+          status=0
+          for manifest in requirements-*.txt; do
+            echo "::group::Audit $manifest"
+            python -m pip_audit --strict --progress-spinner off -r "$manifest" --format json --output "audit-reports/$manifest.json" || status=1
+            echo "::endgroup::"
+          done
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("## Python dependency audit\n")
+              for manifest in sorted(Path(".").glob("requirements-*.txt")):
+                  report = Path("audit-reports") / (manifest.name + ".json")
+                  if not report.is_file():
+                      summary.write(f"- {manifest.name}: no report (scan failed)\n")
+                      continue
+                  data = json.loads(report.read_text())
+                  deps = data.get("dependencies", [])
+                  findings = [(d.get("name"), d.get("version"), v.get("id"), v.get("fix_versions", []))
+                              for d in deps for v in d.get("vulns", [])]
+                  summary.write(f"- {manifest.name}: {len(deps)} resolved packages; {len(findings)} findings\n")
+                  for name, version, advisory, fixes in findings:
+                      summary.write(f"  - {name} {version}: {advisory}; fixes: {', '.join(fixes) or 'not listed'}\n")
+          PY
+          exit "$status"
+      - name: Retain Python audit reports
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: python-security-audit
+          path: audit-reports/
+          retention-days: 90
+          if-no-files-found: warn
+
+  browser-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Test scanner offline
+        run: python -m unittest discover -s tests -p test_security_audit.py
+      - name: Query OSV for browser package versions
+        shell: bash
+        run: |
+          mkdir -p audit-reports
+          set -o pipefail
+          python scripts/audit_browser_dependencies.py --output audit-reports/browser.json | tee audit-reports/browser-summary.txt
+      - name: Publish browser audit summary
+        if: always()
+        run: |
+          if [ -f audit-reports/browser-summary.txt ]; then
+            echo '## Direct browser dependency audit' >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~text' >> "$GITHUB_STEP_SUMMARY"
+            cat audit-reports/browser-summary.txt >> "$GITHUB_STEP_SUMMARY"
+            echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Retain browser audit reports
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: browser-security-audit
+          path: audit-reports/
+          retention-days: 90
+          if-no-files-found: warn
