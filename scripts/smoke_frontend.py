@@ -36,7 +36,8 @@ def main():
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.set_content("""
-          <html><body style="margin:0">
+          <!doctype html>
+          <html><head><meta charset="utf-8"></head><body style="margin:0">
           <div style="height:50px"></div><nav class="navbar" style="height:40px">Menu</nav>
           <div class="counter-thumb"><span class="counter-number" data-from="1"
           data-to="1972" data-speed="100" data-refresh-interval="20"></span></div>
@@ -51,10 +52,26 @@ def main():
         assert page.evaluate("typeof jQuery.fn.sticky") == "function"
         page.wait_for_function("document.querySelector('.counter-number').textContent === '1972'")
         page.wait_for_selector(".sticky-wrapper")
-        page.evaluate("window.scrollTo(0, 300)")
-        page.wait_for_function("getComputedStyle(document.querySelector('.navbar')).position === 'fixed'")
-        page.evaluate("window.scrollTo(0, 0)")
-        page.wait_for_function("getComputedStyle(document.querySelector('.navbar')).position !== 'fixed'")
+        assert page.evaluate("document.compatMode") == "CSS1Compat"
+        assert page.evaluate("jQuery(window).height() === innerHeight")
+        assert page.evaluate("document.documentElement.scrollHeight > innerHeight + 300")
+        try:
+            page.evaluate("window.scrollTo(0, 300)")
+            page.wait_for_function("window.scrollY >= 299")
+            page.wait_for_function("getComputedStyle(document.querySelector('.navbar')).position === 'fixed'")
+            page.wait_for_function("Math.abs(document.querySelector('.navbar').getBoundingClientRect().top) <= 1")
+            page.evaluate("window.scrollTo(0, 0)")
+            page.wait_for_function("window.scrollY === 0")
+            page.wait_for_function("getComputedStyle(document.querySelector('.navbar')).position !== 'fixed'")
+        except Exception:
+            print("Sticky diagnostics:", page.evaluate("""() => ({
+                mode: document.compatMode, scrollY, innerHeight,
+                jqueryWindowHeight: jQuery(window).height(),
+                documentHeight: jQuery(document).height(),
+                wrapperTop: jQuery('.sticky-wrapper').offset().top,
+                navbarPosition: getComputedStyle(document.querySelector('.navbar')).position
+            })"""), "Page errors:", errors, flush=True)
+            raise
         assert page.evaluate("""() => {
           const target = document.createElement('div');
           target.innerHTML = ContentSecurity.sanitizeHTML(marked.parse(
