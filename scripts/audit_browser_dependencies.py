@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Audit direct browser dependency versions against OSV, without credentials."""
 import argparse
+from datetime import date
 import json
 import re
 import sys
@@ -24,6 +25,21 @@ CDN = (
     (r"https://cdnjs\.cloudflare\.com/ajax/libs/font-awesome/" + VERSION + r"/css/all\.min\.css", "@fortawesome/fontawesome-free"),
     (r"https://cdn\.sheetjs\.com/xlsx-" + VERSION + r"/package/dist/xlsx\.full\.min\.js", "xlsx"),
 )
+# Narrow, time-limited applicability decisions, not blanket ignored IDs.
+# Only the exact official CDN release verified on 2026-12-09 qualifies.
+SHEETJS_CDN = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"
+SHEETJS_REVIEW_UNTIL = date(2027, 3, 9)
+SHEETJS_ADVISORIES = {
+    "GHSA-4r6h-8v6p-xvw6": {
+        "cve": "CVE-2023-30533", "fixed_version": "0.19.3",
+        "reference": "https://cdn.sheetjs.com/advisories/CVE-2023-30533",
+    },
+    "GHSA-5pgg-2g8v-p4x9": {
+        "cve": "CVE-2024-22363", "fixed_version": "0.20.2",
+        "reference": "https://cdn.sheetjs.com/advisories/CVE-2024-22363",
+    },
+}
+
 EXTERNAL = {
     "https://ssl.daumcdn.net/dmaps/map_js_init/roughmapLoader.js": "Kakao map service (unversioned)",
     "https://embed.ycb.me": "YouCanBookMe service (unversioned)",
@@ -57,14 +73,16 @@ class Assets(HTMLParser):
 def inventory(root):
     items = {}
     review = list(LIMITATIONS)
-    def add(name, version, location):
+    sources = {}
+    def add(name, version, location, source):
         items.setdefault((name, version), set()).add(location)
+        sources.setdefault((name, version), set()).add(source)
 
     for path, (name, regex) in VENDORS.items():
         match = re.search(regex, (root / path).read_text(encoding="utf-8")[:1000])
         if not match:
             raise ValueError("Cannot identify vendor version: " + path)
-        add(name, match.group(1), path)
+        add(name, match.group(1), path, path)
     if len([key for key in items if key[0] == "bootstrap"]) != 1:
         raise ValueError("Bootstrap CSS and JS versions disagree")
     for page in sorted(root.glob("*.html")) + [root / "admin/index.html"]:
@@ -74,7 +92,7 @@ def inventory(root):
             for regex, name in CDN:
                 match = re.fullmatch(regex, url)
                 if match:
-                    add(name, match.group(1), page.relative_to(root).as_posix())
+                    add(name, match.group(1), page.relative_to(root).as_posix(), url)
                     break
             else:
                 if url not in EXTERNAL:
@@ -83,7 +101,8 @@ def inventory(root):
                 if message not in review:
                     review.append(message)
     return [
-        {"ecosystem": "npm", "name": name, "version": version, "locations": sorted(locations)}
+        {"ecosystem": "npm", "name": name, "version": version, "locations": sorted(locations),
+         "sources": sorted(sources[(name, version)])}
         for (name, version), locations in sorted(items.items())
     ], review
 
@@ -115,13 +134,42 @@ def osv_query(item):
         query["page_token"] = token
 
 
+def assess_advisories(item, ids, today=None):
+    """Retain raw matches; only reviewed, exact-source findings are not applicable."""
+    today = today or date.today()
+    eligible = (
+        item["ecosystem"] == "npm" and item["name"] == "xlsx"
+        and item["version"] == "0.20.3"
+        and item.get("sources") == [SHEETJS_CDN]
+        and today < SHEETJS_REVIEW_UNTIL
+    )
+    active, reviewed = [], []
+    for advisory in sorted(set(ids)):
+        if eligible and advisory in SHEETJS_ADVISORIES:
+            reviewed.append({
+                "id": advisory, **SHEETJS_ADVISORIES[advisory],
+                "reason": "Official CDN release is beyond the upstream affected range; npm advisory mismatch",
+                "reviewed_on": "2026-12-09",
+                "review_until_exclusive": SHEETJS_REVIEW_UNTIL.isoformat(),
+                "tracking": "https://github.com/google/osv-scanner/issues/3073",
+            })
+        else:
+            active.append(advisory)
+    return active, reviewed
+
+
 def audit(root, output, query=osv_query):
     items, review = inventory(root)
     report = {"packages": [], "manual_review": review, "errors": []}
     for item in items:
         try:
             ids = query(item)
-            report["packages"].append({**item, "advisories": ids, "status": "findings" if ids else "no_known_findings"})
+            active, reviewed = assess_advisories(item, ids)
+            status = "findings" if active else ("reviewed_not_affected" if reviewed else "no_known_findings")
+            report["packages"].append({
+                **item, "raw_advisories": ids, "advisories": active,
+                "reviewed_not_affected": reviewed, "status": status,
+            })
         except Exception as exc:
             report["packages"].append({**item, "advisories": [], "status": "scan_error"})
             report["errors"].append({"name": item["name"], "version": item["version"], "error_type": type(exc).__name__})
@@ -130,6 +178,9 @@ def audit(root, output, query=osv_query):
     print("Browser package audit (direct dependencies only):")
     for item in report["packages"]:
         print(f"{item['name']} {item['version']}: {item['status']} {' '.join(item['advisories'])}")
+        for decision in item.get("reviewed_not_affected", []):
+            print(f"  Not affected: {decision['id']} fixed in {decision['fixed_version']}; "
+                  f"{decision['reference']}; review before {decision['review_until_exclusive']}")
     for item in review:
         print("Manual review:", item)
     return int(bool(report["errors"] or any(p["advisories"] for p in report["packages"])))

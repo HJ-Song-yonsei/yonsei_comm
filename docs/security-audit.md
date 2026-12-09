@@ -21,6 +21,26 @@ It does not change the existing Pages pipeline.
 - Dependabot remains responsible for update PRs for supported manifests; it does
   not automatically update vendored JS or CDN references.
 
+## SheetJS advisory applicability (reviewed 2026-12-09)
+
+The two known npm/official CDN mismatches are GHSA-4r6h-8v6p-xvw6
+(CVE-2023-30533, fixed in 0.19.3) and GHSA-5pgg-2g8v-p4x9
+(CVE-2024-22363, fixed in 0.20.2). Both curriculum pages reference the
+official CDN's exact 0.20.3 bundle, beyond those affected ranges.
+Sources: https://cdn.sheetjs.com/advisories/CVE-2023-30533 and
+https://cdn.sheetjs.com/advisories/CVE-2024-22363;
+https://github.com/advisories/GHSA-4r6h-8v6p-xvw6 and
+https://github.com/advisories/GHSA-5pgg-2g8v-p4x9;
+https://github.com/google/osv-scanner/issues/3073.
+
+Raw OSV matches remain in the JSON report. Only these two IDs, this exact
+version and exact official CDN source are classified as reviewed_not_affected.
+All other versions, sources and advisories remain actionable, as do query
+failures. The applicability decision expires on 2027-03-09 (exclusive); review
+upstream advisories and revalidate before renewing it. No change to the
+curriculum pages or SheetJS library. This is not a claim that SheetJS has
+no other vulnerabilities, nor a cryptographic integrity verification.
+
 ## Repository settings (administrator)
 
 Confirm under Settings > Security / Advanced Security: Dependency graph,

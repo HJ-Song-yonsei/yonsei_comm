@@ -1,5 +1,6 @@
 """Offline checks for audit coverage, failure semantics and version discovery."""
 import json
+from datetime import date
 import sys
 import tempfile
 import unittest
@@ -26,6 +27,25 @@ class AuditTests(unittest.TestCase):
                 raise TimeoutError("offline")
             self.assertEqual(audit.audit(audit.ROOT, output, unavailable), 1)
             self.assertTrue(json.loads(output.read_text())["errors"])
+
+    def test_sheetjs_exact_source_and_advisories(self):
+        items, _ = audit.inventory(audit.ROOT)
+        item = next(p for p in items if p["name"] == "xlsx")
+        self.assertEqual(item["sources"], [audit.SHEETJS_CDN])
+        ids = list(audit.SHEETJS_ADVISORIES)
+        current = date(2026, 12, 9)
+        active, reviewed = audit.assess_advisories(item, ids + ["NEW-ADVISORY"], current)
+        self.assertEqual(active, ["NEW-ADVISORY"])
+        self.assertEqual({d["id"] for d in reviewed}, set(ids))
+        for changed in (
+            {**item, "version": "0.20.1"},
+            {**item, "version": "0.20.4"},
+            {**item, "sources": ["npm:xlsx"]},
+            {**item, "sources": [audit.SHEETJS_CDN, "another-source"]},
+            {**item, "name": "other"},
+        ):
+            self.assertEqual(audit.assess_advisories(changed, ids, current), (sorted(ids), []))
+        self.assertEqual(audit.assess_advisories(item, ids, audit.SHEETJS_REVIEW_UNTIL), (sorted(ids), []))
 
     def test_html_asset_detection(self):
         parser = audit.Assets()
