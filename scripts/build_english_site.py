@@ -156,7 +156,7 @@ class TranslationCache:
 class EnglishTranslator:
     def __init__(self, auth_key: str | None, cache: TranslationCache):
         self.cache = cache
-        self.client = deepl.Translator(auth_key) if auth_key else None
+        self.client = deepl.DeepLClient(auth_key) if auth_key else None
         self.name_map: dict[str, str] = {"송현진": "Hyunjin Song"}
 
     def add_name_map(self, source_root: Path) -> None:
