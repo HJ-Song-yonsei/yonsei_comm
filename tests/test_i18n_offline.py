@@ -1,4 +1,5 @@
 """Offline checks against the installed DeepL and BeautifulSoup versions."""
+import inspect
 import sys
 import tempfile
 import unittest
@@ -23,6 +24,11 @@ class TranslationTests(unittest.TestCase):
         # Construct the installed SDK client with a non-secret dummy key.
         # Patch its transport-facing method BEFORE any translation.
         translator = en.EnglishTranslator("offline-test-key", self.cache)
+        self.assertIsInstance(translator.client, en.deepl.DeepLClient)
+        inspect.signature(translator.client.translate_text).bind(
+            ["안녕하세요"], source_lang="KO", target_lang="EN-US",
+            preserve_formatting=True,
+        )
         with patch.object(
             translator.client, "translate_text",
             return_value=[SimpleNamespace(text="Hello")],
