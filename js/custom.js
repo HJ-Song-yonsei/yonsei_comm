@@ -9,7 +9,7 @@
     });
     
     // CUSTOM LINK
-    $('.smoothscroll').click(function(){
+    $('.smoothscroll').on('click', function(){
     var el = $(this).attr('href');
     var elWrapped = $(el);
     var header_height = $('.navbar').height();

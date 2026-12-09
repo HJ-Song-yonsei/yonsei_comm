@@ -40,6 +40,12 @@ jobs:
         run: |
           python -m compileall -q scripts tests
           python -m unittest discover -s tests -p 'test_*.py'
+      - name: Install pinned browser test tooling
+        run: |
+          python -m pip install -r requirements-browser.txt
+          python -m playwright install --with-deps chromium
+      - name: Browser frontend compatibility smoke test
+        run: python scripts/smoke_frontend.py
 
   build:
     # Never pass an Actions secret or restore the translation cache for bot/fork PRs.
