@@ -1,2 +1,2 @@
-beautifulsoup4>=4.12,<5
+beautifulsoup4>=4.15.0,<5
 deepl>=2.0.1,<3
