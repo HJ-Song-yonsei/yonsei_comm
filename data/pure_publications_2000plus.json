@@ -43,6 +43,23 @@
       "type": ""
     },
     {
+      "title": "Bringing People into the Story: How Virtual Reality Journalism Affects the Feeling of Presence",
+      "link": "https://yonsei.elsevierpure.com/en/publications/bringing-people-into-the-story-how-virtual-reality-journalism-aff/",
+      "dc:date": "2026-01-01T00:00:00Z",
+      "year": 2026,
+      "authors": [
+        "Sangwook Lee",
+        "Taenyun Kim",
+        "Sungho Kim",
+        "Kwan Min Lee",
+        "Namkee Park",
+        "Hayeon Song"
+      ],
+      "outlet": "Digital Journalism",
+      "doi": "10.1080/21670811.2025.2553157",
+      "type": ""
+    },
+    {
       "title": "Disconnecting in a Connected World: The Dynamics of Social Media Non-Use in a Platformized Society",
       "link": "https://yonsei.elsevierpure.com/en/publications/disconnecting-in-a-connected-world-the-dynamics-of-social-media-n/",
       "dc:date": "2026-01-01T00:00:00Z",
@@ -276,6 +293,19 @@
       "type": ""
     },
     {
+      "title": "Theorizing platform governance as a communicative process",
+      "link": "https://yonsei.elsevierpure.com/en/publications/theorizing-platform-governance-as-a-communicative-process/",
+      "dc:date": "2026-11-01T00:00:00Z",
+      "year": 2026,
+      "authors": [
+        "Yoonmo Sang",
+        "Pawel Popiel"
+      ],
+      "outlet": "Journal of Digital Media and Policy",
+      "doi": "10.1386/jdmp_00187_1",
+      "type": ""
+    },
+    {
       "title": "The Price of Expectation: How Luxury Consumers React to Quality Crises",
       "link": "https://yonsei.elsevierpure.com/en/publications/the-price-of-expectation-how-luxury-consumers-react-to-quality-cr/",
       "dc:date": "2026-06-01T00:00:00Z",
@@ -422,23 +452,6 @@
       ],
       "outlet": "Current Psychology",
       "doi": "10.1007/s12144-025-07964-z",
-      "type": ""
-    },
-    {
-      "title": "Bringing People into the Story: How Virtual Reality Journalism Affects the Feeling of Presence",
-      "link": "https://yonsei.elsevierpure.com/en/publications/bringing-people-into-the-story-how-virtual-reality-journalism-aff/",
-      "dc:date": "2025-01-01T00:00:00Z",
-      "year": 2025,
-      "authors": [
-        "Sangwook Lee",
-        "Taenyun Kim",
-        "Sungho Kim",
-        "Kwan Min Lee",
-        "Namkee Park",
-        "Hayeon Song"
-      ],
-      "outlet": "Digital Journalism",
-      "doi": "10.1080/21670811.2025.2553157",
       "type": ""
     },
     {
@@ -648,18 +661,6 @@
     },
     {
       "title": "Met expectations, job satisfaction, and intention to leave: The effects of discrepancy between job expectations and experiences on journalists’ intention to leave",
-      "link": "https://yonsei.elsevierpure.com/en/publications/met-expectations-job-satisfaction-and-intention-to-leave-the-effe-2/",
-      "dc:date": "2025-07-01T00:00:00Z",
-      "year": 2025,
-      "authors": [
-        "Na Yeon Lee"
-      ],
-      "outlet": "Journalism and Communication Monographs",
-      "doi": "10.1177/14648849241248235",
-      "type": ""
-    },
-    {
-      "title": "Met expectations, job satisfaction, and intention to leave: The effects of discrepancy between job expectations and experiences on journalists’ intention to leave",
       "link": "https://yonsei.elsevierpure.com/en/publications/met-expectations-job-satisfaction-and-intention-to-leave-the-effe/",
       "dc:date": "2025-07-01T00:00:00Z",
       "year": 2025,
@@ -667,6 +668,18 @@
         "Na Yeon Lee"
       ],
       "outlet": "Journalism",
+      "doi": "10.1177/14648849241248235",
+      "type": ""
+    },
+    {
+      "title": "Met expectations, job satisfaction, and intention to leave: The effects of discrepancy between job expectations and experiences on journalists’ intention to leave",
+      "link": "https://yonsei.elsevierpure.com/en/publications/met-expectations-job-satisfaction-and-intention-to-leave-the-effe-2/",
+      "dc:date": "2025-07-01T00:00:00Z",
+      "year": 2025,
+      "authors": [
+        "Na Yeon Lee"
+      ],
+      "outlet": "Journalism and Communication Monographs",
       "doi": "10.1177/14648849241248235",
       "type": ""
     },
@@ -698,19 +711,6 @@
       ],
       "outlet": "New Media and Society",
       "doi": "10.1177/14614448231191142",
-      "type": ""
-    },
-    {
-      "title": "Theorizing platform governance as a communicative process",
-      "link": "https://yonsei.elsevierpure.com/en/publications/theorizing-platform-governance-as-a-communicative-process/",
-      "dc:date": "2025-01-01T00:00:00Z",
-      "year": 2025,
-      "authors": [
-        "Yoonmo Sang",
-        "Pawel Popiel"
-      ],
-      "outlet": "Journal of Digital Media and Policy",
-      "doi": "10.1386/jdmp_00187_1",
       "type": ""
     },
     {
@@ -4222,5 +4222,5 @@
       "type": ""
     }
   ],
-  "generatedAt": "2026-11-15T00:54:40.227805+00:00"
+  "generatedAt": "2026-12-15T15:19:20.742194+00:00"
 }

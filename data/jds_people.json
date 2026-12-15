@@ -638,7 +638,7 @@
           "featuredRank": 3
         },
         {
-          "year": 2025,
+          "year": 2026,
           "title": "Theorizing platform governance as a communicative process",
           "outletRaw": "Journal of Digital Media and Policy",
           "outlet": "Journal of Digital Media and Policy",
@@ -961,8 +961,8 @@
         {
           "year": 2025,
           "title": "Met expectations, job satisfaction, and intention to leave: The effects of discrepancy between job expectations and experiences on journalists’ intention to leave",
-          "outletRaw": "Journalism and Communication Monographs",
-          "outlet": "Journalism and Communication Monographs",
+          "outletRaw": "Journalism",
+          "outlet": "Journalism",
           "url": "https://doi.org/10.1177/14648849241248235",
           "urlSource": "Pure DOI",
           "source": "Pure",
@@ -1186,5 +1186,5 @@
       ]
     }
   ],
-  "generatedAt": "2026-11-15T00:55:40.905278+00:00"
+  "generatedAt": "2026-12-15T15:19:36.036104+00:00"
 }
