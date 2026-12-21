@@ -2,7 +2,7 @@
   "source": "Yonsei Faculty Information System (FIS)",
   "note": "Complete FIS article feed used as the publication source of truth for research-area pages. Pure may enrich exact-title matches with DOI URLs downstream, but does not add publications.",
   "minYear": 2010,
-  "itemCount": 536,
+  "itemCount": 540,
   "facultyCount": 15,
   "faculty": [
     {
@@ -32,10 +32,10 @@
     {
       "name": "김자림",
       "status": "ok",
-      "allCount": 48,
+      "allCount": 49,
       "domesticCount": 12,
       "internationalCount": 3,
-      "reviewCount": 33
+      "reviewCount": 34
     },
     {
       "name": "김주환",
@@ -48,18 +48,18 @@
     {
       "name": "박남기",
       "status": "ok",
-      "allCount": 73,
-      "domesticCount": 31,
+      "allCount": 74,
+      "domesticCount": 32,
       "internationalCount": 4,
       "reviewCount": 38
     },
     {
       "name": "백영민",
       "status": "ok",
-      "allCount": 98,
-      "domesticCount": 57,
-      "internationalCount": 4,
-      "reviewCount": 37
+      "allCount": 99,
+      "domesticCount": 58,
+      "internationalCount": 3,
+      "reviewCount": 38
     },
     {
       "name": "백지현",
@@ -72,10 +72,10 @@
     {
       "name": "상윤모",
       "status": "ok",
-      "allCount": 6,
+      "allCount": 7,
       "domesticCount": 4,
       "internationalCount": 0,
-      "reviewCount": 2
+      "reviewCount": 3
     },
     {
       "name": "성윤희",
@@ -143,6 +143,28 @@
   ],
   "items": [
     {
+      "faculty": "상윤모",
+      "issueDate": "2026-12",
+      "year": 2026,
+      "title": "A Way Out or Another Hurdle? Assessing the Impact of the “News Partnership Evaluation Committee” on Platform Dependence in South Korea",
+      "journal": "DIGITAL JOURNALISM",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=L4JKAvyk1a8oWn2jJMAYJA%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "백영민",
+      "issueDate": "2026-12",
+      "year": 2026,
+      "title": "뉴스기사 작성 시 AI 활용 고지가 기사와 기자 신뢰도에 미치는 효과: 인간 책무성 인식의 매개효과와 긍정적 AI 휴리스틱의 조절효과를 중심으로",
+      "journal": "언론과학연구",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=pQXSuj%2FBDWN176s3YgiWbA%3D%3D",
+      "classification": "domestic",
+      "classificationReason": "hangul_article_title"
+    },
+    {
       "faculty": "백영민",
       "issueDate": "2026-12",
       "year": 2026,
@@ -163,6 +185,28 @@
       "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=pQXSuj%2FBDWN176s3YgiWbA%3D%3D",
       "classification": "review",
       "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "백영민",
+      "issueDate": "2026-12",
+      "year": 2026,
+      "title": "A Century of Scholarly Evolution in Social Service Review: Thematic Stability and Change",
+      "journal": "Social Service Review",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=pQXSuj%2FBDWN176s3YgiWbA%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "박남기",
+      "issueDate": "2026-12",
+      "year": 2026,
+      "title": "IP 확장형 드라마의 이용동기가 시청만족도와 OTT 지속사용의도에 미치는 영향: 스핀오프와 프리퀄 유형을 중심으로",
+      "journal": "방송과 커뮤니케이션",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=BIOifzc4t%2BJ8ju3BHF4RMA%3D%3D",
+      "classification": "domestic",
+      "classificationReason": "hangul_article_title"
     },
     {
       "faculty": "김자림",
@@ -205,6 +249,17 @@
       "journal": "DIGITAL JOURNALISM",
       "publicationUrl": "",
       "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=BIOifzc4t%2BJ8ju3BHF4RMA%3D%3D",
+      "classification": "review",
+      "classificationReason": "english_or_nonhangul_unclassified"
+    },
+    {
+      "faculty": "김자림",
+      "issueDate": "2026-10",
+      "year": 2026,
+      "title": "The Impact of Crisis Magnitude in the Context of Corporate Ability and Corporate Social Responsibility Crises: The Roles of Expectancy Violations and Emotions",
+      "journal": "Journal of Contingencies and Crisis Management",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=v9q1UyiCmw3mFYckQVEM6Q%3D%3D",
       "classification": "review",
       "classificationReason": "english_or_nonhangul_unclassified"
     },
@@ -5643,17 +5698,6 @@
       "classificationReason": "hangul_article_title"
     },
     {
-      "faculty": "백영민",
-      "issueDate": "2011-10",
-      "year": 2011,
-      "title": "Automating Content Analysis of Open-Ended Responses: Wordscores and Affective Intonation",
-      "journal": "Communication methods and measures",
-      "publicationUrl": "",
-      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=pQXSuj%2FBDWN176s3YgiWbA%3D%3D",
-      "classification": "foreign",
-      "classificationReason": "foreign_override"
-    },
-    {
       "faculty": "조창환",
       "issueDate": "2011-09",
       "year": 2011,
@@ -6039,5 +6083,5 @@
       "classificationReason": "english_or_nonhangul_unclassified"
     }
   ],
-  "generatedAt": "2026-12-07T03:31:08.122364+00:00"
+  "generatedAt": "2026-12-21T01:18:04.255788+00:00"
 }

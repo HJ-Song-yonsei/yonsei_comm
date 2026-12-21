@@ -1,7 +1,7 @@
 {
   "source": "Yonsei Faculty Information System (FIS)",
   "minYear": 2010,
-  "itemCount": 258,
+  "itemCount": 260,
   "facultyCount": 15,
   "faculty": [
     {
@@ -31,10 +31,10 @@
     {
       "name": "김자림",
       "status": "ok",
-      "allCount": 48,
+      "allCount": 49,
       "domesticCount": 12,
       "internationalCount": 3,
-      "reviewCount": 33
+      "reviewCount": 34
     },
     {
       "name": "김주환",
@@ -47,18 +47,18 @@
     {
       "name": "박남기",
       "status": "ok",
-      "allCount": 73,
-      "domesticCount": 31,
+      "allCount": 74,
+      "domesticCount": 32,
       "internationalCount": 4,
       "reviewCount": 38
     },
     {
       "name": "백영민",
       "status": "ok",
-      "allCount": 98,
-      "domesticCount": 57,
-      "internationalCount": 4,
-      "reviewCount": 37
+      "allCount": 99,
+      "domesticCount": 58,
+      "internationalCount": 3,
+      "reviewCount": 38
     },
     {
       "name": "백지현",
@@ -71,10 +71,10 @@
     {
       "name": "상윤모",
       "status": "ok",
-      "allCount": 6,
+      "allCount": 7,
       "domesticCount": 4,
       "internationalCount": 0,
-      "reviewCount": 2
+      "reviewCount": 3
     },
     {
       "name": "성윤희",
@@ -152,7 +152,7 @@
     },
     {
       "journal": "언론과학연구",
-      "count": 12
+      "count": 13
     },
     {
       "journal": "사이버커뮤니케이션학보",
@@ -188,7 +188,7 @@
     },
     {
       "journal": "방송과 커뮤니케이션",
-      "count": 5
+      "count": 6
     },
     {
       "journal": "방송통신연구",
@@ -380,6 +380,28 @@
     }
   ],
   "items": [
+    {
+      "faculty": "백영민",
+      "issueDate": "2026-12",
+      "year": 2026,
+      "title": "뉴스기사 작성 시 AI 활용 고지가 기사와 기자 신뢰도에 미치는 효과: 인간 책무성 인식의 매개효과와 긍정적 AI 휴리스틱의 조절효과를 중심으로",
+      "journal": "언론과학연구",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=pQXSuj%2FBDWN176s3YgiWbA%3D%3D",
+      "classification": "domestic",
+      "classificationReason": "hangul_article_title"
+    },
+    {
+      "faculty": "박남기",
+      "issueDate": "2026-12",
+      "year": 2026,
+      "title": "IP 확장형 드라마의 이용동기가 시청만족도와 OTT 지속사용의도에 미치는 영향: 스핀오프와 프리퀄 유형을 중심으로",
+      "journal": "방송과 커뮤니케이션",
+      "publicationUrl": "",
+      "fisProfileUrl": "https://fis.yonsei.ac.kr/faculty/depMember.do?mode=view&userId=BIOifzc4t%2BJ8ju3BHF4RMA%3D%3D",
+      "classification": "domestic",
+      "classificationReason": "hangul_article_title"
+    },
     {
       "faculty": "상윤모",
       "issueDate": "2026-10",
@@ -3219,5 +3241,5 @@
       "classificationReason": "hangul_article_title"
     }
   ],
-  "generatedAt": "2026-12-07T03:31:08.131515+00:00"
+  "generatedAt": "2026-12-21T01:18:04.263260+00:00"
 }
