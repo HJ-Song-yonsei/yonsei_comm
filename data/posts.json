@@ -32,17 +32,7 @@
 
     ]
   },
-  {
-    "id": "2026-01-01-춘추화백실",
-    "notice": "일반",
-    "title": "춘추화백실, JTBC·조선일보·동아일보·MBC 등 주요 언론사 합격 성과",
-    "author": "언론홍보영상학부",
-    "date": "2026-01-13",
-    "contentfile": "2026-01-01-Hwabaeksil.html",
-    "file_attachment": [
-
-    ]
-  },
+  
   {
     "id": "2026-01-12-학부-해외퍄견-교환학생-학점인정",
     "notice": "공지",
@@ -54,51 +44,6 @@
       {
         "name": "인정학점 신청 매뉴얼_학생용.pdf",
         "url": "/data/files/인정학점-신청해외교환-유학_학생용.pdf"
-      }
-    ]
-  },
-  {
-    "id": "2026-09-03-VRlab",
-    "notice": "공지",
-    "title": "2026-2학기 VR 미디어랩 및 기자재실 운영 안내",
-    "author": "언론홍보영상학부",
-    "date": "2026-09-03",
-    "contentfile": "2026-09-03-VR-media-Lab2.html",
-    "file_attachment": [
-
-    ]
-  },
-  {
-    "id": "2026-09-07-Admissions-Information-Session-for-International-Undergraduate-Students",
-    "notice": "일반",
-    "title": "[외국인 학부 및 한국어학당 학생 대상] 일반대학원 입학설명회",
-    "author": "언론홍보영상학부",
-    "date": "2026-09-07",
-    "contentfile": "data/posts/Admissions_info_spring2027.html",
-    "file_attachment": [
-
-    ]
-  },
-  {
-    "id": "2026-10-19-chunchoo-2027-recruitment",
-    "notice": "일반",
-    "title": "2027년 상반기 춘추화백실 신입실원 모집 안내",
-    "author": "언론홍보영상학부",
-    "date": "2026-10-19",
-    "contentfile": "2026-10-19-chunchoo-recruitment.html",
-    "file_attachment": []
-  },
-    {
-    "id": "2026-11-13-open-house",
-    "notice": "공지",
-    "title": "「COMM:CONNECT」 대학원 오픈하우스 및 학부-대학원 연계과정 설명회",
-    "author": "언론홍보영상학부",
-    "date": "2026-11-13",
-    "contentfile": "/data/posts/2026-11-25_COMM_CONNECT_대학원_오픈하우스_및_연계과정_설명회.html",
-    "file_attachment": [
-      {
-        "name": "COMM_CONNECT.jpg",
-        "url": "/data/files/COMM_CONNECT.jpg"
       }
     ]
   }
